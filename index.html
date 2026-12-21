@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You — A Bouquet of Love</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden}
+  body{
+    display:grid;place-items:center;background:
+    radial-gradient(ellipse at 50% 62%,#342016 0,#130d0d 38%,#050507 78%);
+    color:#fff;font-family:Georgia,"Times New Roman",serif;
+  }
+  .scene{position:relative;width:min(100vw,620px);height:min(100vh,900px);min-height:580px;overflow:hidden}
+  .glow{position:absolute;width:65%;height:55%;left:17%;top:22%;background:#e8a35b;filter:blur(90px);opacity:.13;border-radius:50%;animation:breathe 5s ease-in-out infinite}
+  .stars{position:absolute;inset:0;pointer-events:none}
+  .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe2ad;opacity:0;animation:twinkle 3s infinite}
+  .bouquet{position:absolute;left:50%;top:47%;width:310px;height:430px;transform:translate(-50%,-50%) scale(.92);animation:arrive 2s .4s cubic-bezier(.2,.8,.2,1) both}
+  .stems{position:absolute;left:50%;top:42%;width:180px;height:220px;transform:translateX(-50%)}
+  .stem{position:absolute;bottom:0;left:50%;width:5px;height:var(--h);background:linear-gradient(90deg,#244b30,#6b9a54,#28462c);border-radius:100%;transform-origin:bottom;transform:rotate(var(--r));animation:grow 1.6s var(--d) ease-out both}
+  .leaf{position:absolute;bottom:var(--b);left:50%;width:65px;height:27px;background:linear-gradient(140deg,#8bad63,#315a36 75%);border-radius:100% 0 100% 0;transform:rotate(var(--rot)) scale(0);transform-origin:left center;animation:leafIn .7s var(--d) ease-out forwards}
+  .flower{position:absolute;left:var(--x);top:var(--y);width:74px;height:92px;transform:translate(-50%,-50%) scale(0);animation:bloom 1.2s var(--delay) cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 7px 8px #0008)}
+  .petal{position:absolute;left:50%;top:8%;width:31px;height:57px;transform-origin:50% 92%;border-radius:55% 55% 42% 42%;background:linear-gradient(90deg,#b52e62,#f58caf 48%,#ffd0d9);box-shadow:inset -5px -3px 8px #9b2551aa}
+  .petal:nth-child(1){transform:translateX(-50%) rotate(-35deg)}
+  .petal:nth-child(2){transform:translateX(-50%) rotate(-12deg);background:linear-gradient(90deg,#cf4775,#ffb0c7,#ffe0e5)}
+  .petal:nth-child(3){transform:translateX(-50%) rotate(12deg);background:linear-gradient(90deg,#b52e62,#f28caf,#ffd7df)}
+  .petal:nth-child(4){transform:translateX(-50%) rotate(35deg);background:linear-gradient(90deg,#a92254,#ed80a5,#ffd0dc)}
+  .cup{position:absolute;left:50%;bottom:4px;width:250px;height:190px;transform:translateX(-50%);clip-path:polygon(7% 0,93% 0,72% 100%,28% 100%);background:linear-gradient(100deg,#75472d,#d4a477 28%,#a8754d 53%,#e2b98d 76%,#70452f);box-shadow:0 15px 35px #0009}
+  .wrap-fold{position:absolute;left:50%;bottom:3px;width:260px;height:185px;transform:translateX(-50%);clip-path:polygon(0 0,50% 25%,100% 0,73% 100%,27% 100%);background:linear-gradient(90deg,#543524aa,#f0c99a99,#75462eaa);opacity:.75}
+  .ribbon{position:absolute;left:50%;bottom:82px;width:100px;height:32px;transform:translateX(-50%);z-index:3}
+  .knot{position:absolute;left:40px;top:7px;width:22px;height:18px;background:#b52b4d;border-radius:45%;box-shadow:inset 0 0 5px #ff9aaa}
+  .bow{position:absolute;top:0;width:47px;height:27px;border:7px solid #d94d69;border-radius:70% 20% 70% 20%;filter:drop-shadow(0 2px 2px #311)}
+  .bow.left{left:0;transform:rotate(20deg)}.bow.right{right:0;transform:scaleX(-1) rotate(20deg)}
+  .tail{position:absolute;top:17px;width:18px;height:42px;background:linear-gradient(90deg,#a92242,#ed7890);clip-path:polygon(0 0,100% 0,80% 100%,50% 78%,15% 100%)}
+  .tail.one{left:35px;transform:rotate(12deg)}.tail.two{right:34px;transform:rotate(-12deg)}
+  .fall{position:absolute;top:-30px;width:12px;height:19px;border-radius:90% 10% 90% 10%;background:linear-gradient(130deg,#ffd0dd,#d94c7a);opacity:0;animation:fall 7s linear infinite}
+  .message{position:absolute;left:0;right:0;bottom:7%;text-align:center;opacity:0;animation:showText 1.8s 4s ease forwards}
+  .message h1{margin:0;font-size:clamp(32px,8vw,52px);font-weight:normal;letter-spacing:.18em;color:#ffe0e7;text-shadow:0 0 18px #f48ba8aa}
+  .message p{margin:12px 0 0;font-size:14px;letter-spacing:.2em;color:#e9c9b6}
+  .hint{position:absolute;top:7%;left:0;right:0;text-align:center;color:#d7bda9aa;font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;animation:fade 2s 1s both}
+  @keyframes arrive{from{opacity:0;transform:translate(-50%,-42%) scale(.55)}to{opacity:1;transform:translate(-50%,-50%) scale(.92)}}
+  @keyframes grow{from{height:0}to{height:var(--h)}}
+  @keyframes leafIn{to{transform:rotate(var(--rot)) scale(1)}}
+  @keyframes bloom{0%{transform:translate(-50%,-50%) scale(0) rotate(-18deg)}70%{transform:translate(-50%,-50%) scale(1.12) rotate(4deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+  @keyframes showText{to{opacity:1;transform:translateY(-5px)}}
+  @keyframes fall{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0)}10%{opacity:.9}100%{opacity:0;transform:translate3d(var(--drift),105vh,0) rotate(620deg)}}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.8;transform:scale(1.5)}}
+  @keyframes breathe{50%{opacity:.22;transform:scale(1.1)}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @media(max-height:650px){.bouquet{top:43%;transform:translate(-50%,-50%) scale(.72)}.message{bottom:3%}}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="glow"></div><div class="stars" id="stars"></div>
+  <div class="hint">a little something for you</div>
+  <div class="bouquet">
+    <div class="stems" id="stems"></div>
+    <div class="flower" style="--x:50%;--y:8%;--delay:1.6s"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
+    <div class="flower" style="--x:27%;--y:22%;--delay:1.9s"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
+    <div class="flower" style="--x:73%;--y:22%;--delay:2.1s"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
+    <div class="flower" style="--x:8%;--y:39%;--delay:2.3s"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
+    <div class="flower" style="--x:92%;--y:39%;--delay:2.5s"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
+    <div class="cup"></div><div class="wrap-fold"></div>
+    <div class="ribbon"><div class="bow left"></div><div class="bow right"></div><div class="knot"></div><div class="tail one"></div><div class="tail two"></div></div>
+  </div>
+  <div id="petals"></div>
+  <div class="message"><h1>I LOVE YOU</h1><p>you make ordinary days feel special</p></div>
+</div>
+<script>
+const stems=document.getElementById('stems');
+[150,175,205,180,145].forEach((h,i)=>{
+  const s=document.createElement('div');s.className='stem';s.style.setProperty('--h',h+'px');s.style.setProperty('--r',(-25+i*12)+'deg');s.style.animationDelay=(.5+i*.12)+'s';stems.appendChild(s);
+});
+[[22,112,-35],[120,130,25],[42,65,35],[135,72,-25],[82,155,10]].forEach(([b,r,d])=>{
+ const l=document.createElement('div');l.className='leaf';l.style.setProperty('--b',b+'px');l.style.setProperty('--rot',r+'deg');l.style.setProperty('--d',(1.2+d/100)+'s');stems.appendChild(l);
+});
+const petals=document.getElementById('petals');
+for(let i=0;i<24;i++){
+ const p=document.createElement('span');p.className='fall';
+ p.style.left=(Math.random()*100)+'%';p.style.animationDelay=(Math.random()*8)+'s';
+ p.style.animationDuration=(6+Math.random()*6)+'s';p.style.setProperty('--drift',(Math.random()*180-90)+'px');
+ petals.appendChild(p);
+}
+const stars=document.getElementById('stars');
+for(let i=0;i<35;i++){
+ const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*75+'%';s.style.animationDelay=Math.random()*4+'s';stars.appendChild(s);
+}
+</script>
+</body>
+</html>
